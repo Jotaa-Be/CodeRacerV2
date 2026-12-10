@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1c1c1e">
+
+    <title>Code Racer | Login</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <div class="logo-container">
+            <img
+                src="assets/images/logo.png"
+                alt="Code Racer"
+                class="logo"
+            >
+        </div>
+
+        <section class="auth">
+
+            <h1>DE VOLTA À PISTA.</h1>
+
+            <form id="loginForm">
+
+                <div class="input-group">
+                    <label for="email">E-mail</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="✉  piloto@exemplo.com"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Senha</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Digite sua senha"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn-register">
+                    ENTRAR
+                </button>
+
+                <button
+                    type="button"
+                    class="btn-secondary"
+                    id="forgotPassword"
+                >
+                    ESQUECI MINHA SENHA
+                </button>
+
+            </form>
+
+            <p class="login-link">
+                Primeira vez por aqui?
+                <a href="index.html">Cadastre-se</a>
+            </p>
+
+            <p id="feedback" class="feedback"></p>
+
+        </section>
+
+    </main>
+
+    <script src="js/login.js"></script>
+
+</body>
+</html>

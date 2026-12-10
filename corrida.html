@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1c1c1e">
+    <title>Code Racer | Corrida</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/acessibilidade.css">
+    <link rel="stylesheet" href="css/corrida.css">
+</head>
+
+<body class="race-body">
+
+    <main class="race-container">
+
+        <!-- CABEÇALHO DA CORRIDA -->
+        <header class="race-header">
+            <button class="btn-back" id="exitRaceBtn" title="Voltar ao mapa">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="15 18 9 12 15 6"/>
+                </svg>
+            </button>
+
+            <div class="stage-header-info">
+                <span class="stage-heading" id="raceStageTitle">Fase 1 - Variáveis</span>
+                <div class="lives-container" id="livesContainer">
+                    <span class="heart active">❤</span>
+                    <span class="heart active">❤</span>
+                    <span class="heart active">❤</span>
+                </div>
+            </div>
+
+            <div class="race-stats-right">
+                <div class="score-pill">
+                    <span>PTS</span>
+                    <strong id="raceScore">0</strong>
+                </div>
+                <div class="coins-pill">
+                    <span class="coin-dot">$</span>
+                    <strong id="raceCoins">480</strong>
+                </div>
+            </div>
+        </header>
+
+        <!-- BARRA DE PROGRESSO E TEMPO -->
+        <section class="race-progress-bar">
+            <div class="progress-meta">
+                <span id="questionCounter">Pergunta 1 de 5</span>
+                <span class="timer-text" id="timerText">15s</span>
+            </div>
+            <div class="timer-track">
+                <div class="timer-fill" id="timerFill"></div>
+            </div>
+        </section>
+
+        <!-- PISTA DE CORRIDA (3 FAIXAS + 3 CARROS) -->
+        <section class="race-track-section">
+            <div class="race-track">
+                <div class="track-curb left"></div>
+
+                <div class="asphalt">
+                    <div class="lane-line l1"></div>
+                    <div class="lane-line l2"></div>
+
+                    <!-- BANNER DE FEEDBACK (ACERTOU / ERROU) -->
+                    <div class="feedback-banner hidden" id="feedbackBanner">
+                        <strong id="bannerTitle">ACERTOU! +100</strong>
+                        <span id="bannerSubtitle">Ótima leitura de código!</span>
+                    </div>
+
+                    <!-- CARRO RIVAL ESQUERDA (AMARELO) -->
+                    <div class="car opponent-left" id="carLeft">
+                        <svg width="34" height="62" viewBox="0 0 60 110" fill="none">
+                            <rect x="4" y="18" width="8" height="20" rx="3" fill="#0d0d0f"/>
+                            <rect x="48" y="18" width="8" height="20" rx="3" fill="#0d0d0f"/>
+                            <rect x="4" y="72" width="8" height="22" rx="3" fill="#0d0d0f"/>
+                            <rect x="48" y="72" width="8" height="22" rx="3" fill="#0d0d0f"/>
+                            <path d="M14 14C14 7 20 4 30 4C40 4 46 7 46 14L49 88C49 95 44 100 30 100C16 100 11 95 11 88L14 14Z" fill="#f5c400"/>
+                            <path d="M17 34C17 29 22 27 30 27C38 27 43 29 43 34L41 48H19L17 34Z" fill="#18181b"/>
+                            <rect x="10" y="96" width="40" height="7" rx="2" fill="#b38f00"/>
+                        </svg>
+                    </div>
+
+                    <!-- CARRO DO JOGADOR CENTRO (VERMELHO) -->
+                    <div class="car player-car" id="carPlayer">
+                        <svg width="36" height="66" viewBox="0 0 60 110" fill="none">
+                            <rect x="4" y="18" width="8" height="20" rx="3" fill="#0d0d0f"/>
+                            <rect x="48" y="18" width="8" height="20" rx="3" fill="#0d0d0f"/>
+                            <rect x="4" y="72" width="8" height="22" rx="3" fill="#0d0d0f"/>
+                            <rect x="48" y="72" width="8" height="22" rx="3" fill="#0d0d0f"/>
+                            <path d="M14 14C14 7 20 4 30 4C40 4 46 7 46 14L49 88C49 95 44 100 30 100C16 100 11 95 11 88L14 14Z" fill="#e10600"/>
+                            <rect x="27" y="6" width="6" height="92" fill="#ff4d47" opacity="0.5"/>
+                            <path d="M17 34C17 29 22 27 30 27C38 27 43 29 43 34L41 48H19L17 34Z" fill="#18181b"/>
+                            <rect x="10" y="96" width="40" height="7" rx="2" fill="#990400"/>
+                            <rect x="16" y="6" width="7" height="4" rx="1" fill="#fff59d"/>
+                            <rect x="37" y="6" width="7" height="4" rx="1" fill="#fff59d"/>
+                        </svg>
+                    </div>
+
+                    <!-- CARRO RIVAL DIREITA (AZUL) -->
+                    <div class="car opponent-right" id="carRight">
+                        <svg width="34" height="62" viewBox="0 0 60 110" fill="none">
+                            <rect x="4" y="18" width="8" height="20" rx="3" fill="#0d0d0f"/>
+                            <rect x="48" y="18" width="8" height="20" rx="3" fill="#0d0d0f"/>
+                            <rect x="4" y="72" width="8" height="22" rx="3" fill="#0d0d0f"/>
+                            <rect x="48" y="72" width="8" height="22" rx="3" fill="#0d0d0f"/>
+                            <path d="M14 14C14 7 20 4 30 4C40 4 46 7 46 14L49 88C49 95 44 100 30 100C16 100 11 95 11 88L14 14Z" fill="#1d8cf8"/>
+                            <path d="M17 34C17 29 22 27 30 27C38 27 43 29 43 34L41 48H19L17 34Z" fill="#18181b"/>
+                            <rect x="10" y="96" width="40" height="7" rx="2" fill="#0d5aa7"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="track-curb right"></div>
+            </div>
+        </section>
+
+        <!-- ÁREA DO DESAFIO DE CÓDIGO -->
+        <section class="quiz-panel">
+            <div class="question-header">
+                <h2 id="questionPrompt">O que será impresso?</h2>
+                <span class="difficulty-badge" id="difficultyBadge">FÁCIL</span>
+            </div>
+
+            <pre class="code-snippet"><code id="codeBlock">let x = 5;
+console.log(x + 2);</code></pre>
+
+            <div class="options-grid" id="optionsGrid">
+                <!-- Opções A, B, C, D geradas pelo JS -->
+            </div>
+
+            <div class="quiz-footer">
+                <button type="button" class="btn-hint" id="hintButton">
+                    💡 Dica (-20 pts)
+                </button>
+                <span class="hint-text" id="hintText"></span>
+            </div>
+        </section>
+
+        <!-- OVERLAY: FASE CONCLUÍDA -->
+        <div class="result-overlay hidden" id="victoryModal">
+            <div class="result-card">
+                <span class="result-tag">CIRCUITO FINALIZADO</span>
+                <div class="checkered-flag">🏁</div>
+                <h2>FASE CONCLUÍDA!</h2>
+
+                <div class="stars-row" id="starsRow">
+                    <span>★</span><span>★</span><span>★</span>
+                </div>
+
+                <div class="result-summary">
+                    <div class="summary-main">
+                        <span>PONTUAÇÃO</span>
+                        <strong id="finalScoreVictory">300</strong>
+                    </div>
+                    <div class="summary-metrics">
+                        <div>
+                            <small>TEMPO</small>
+                            <strong id="finalTime">00:42</strong>
+                        </div>
+                        <div>
+                            <small>PRECISÃO</small>
+                            <strong id="finalAccuracy">100%</strong>
+                        </div>
+                        <div>
+                            <small>MOEDAS</small>
+                            <strong class="coin-reward" id="finalCoinsEarned">+60</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-primary-race" id="nextStageBtn">PRÓXIMA FASE</button>
+                <button type="button" class="btn-secondary-race" id="repeatVictoryBtn">REPETIR</button>
+            </div>
+        </div>
+
+        <!-- OVERLAY: FIM DE JOGO -->
+        <div class="result-overlay hidden" id="gameOverModal">
+            <div class="result-card gameover">
+                <span class="result-tag danger">SEM VIDAS</span>
+                <h2>FIM DE JOGO</h2>
+                <p class="gameover-desc">Seu motor fundiu antes da linha de chegada. Revise o código e tente novamente!</p>
+
+                <div class="result-summary">
+                    <div class="summary-main">
+                        <span id="gameOverStageLabel">Fase 1</span>
+                        <strong id="finalScoreGameOver">100</strong>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-primary-race" id="retryBtn">TENTAR NOVAMENTE</button>
+                <button type="button" class="btn-secondary-race" id="menuBtn">MENU</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="js/audio.js"></script>
+    <script src="js/questions.js"></script>
+    <script src="js/corrida.js"></script>
+    <script src="js/acessibilidade.js"></script>
+
+</body>
+</html>

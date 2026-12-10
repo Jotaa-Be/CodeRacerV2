@@ -1,0 +1,154 @@
+/* ==========================================
+   SISTEMA DE ACESSIBILIDADE PARA DALTONISMO
+========================================== */
+
+:root {
+    --accent-primary: #e10600;
+    --accent-primary-border: #ff3b36;
+    --accent-secondary: #ffcc00;
+    --accent-success: #36d68a;
+    --accent-danger: #ff453a;
+    --track-border: #e10600;
+    --curb-color: #ffcc00;
+}
+
+/* 1. PROTANOPIA & DEUTERANOPIA (Vermelho-Verde -> Azul / Laranja / Ciano) */
+html[data-colorblind="deuteranopia"],
+html[data-colorblind="protanopia"] {
+    --accent-primary: #0077bb;
+    --accent-primary-border: #33a3e6;
+    --accent-secondary: #ee7733;
+    --accent-success: #33bbee;
+    --accent-danger: #cc3311;
+    --track-border: #0077bb;
+    --curb-color: #ee7733;
+}
+
+/* 2. TRITANOPIA (Azul-Amarelo -> Carmesim / Turquesa / Magenta) */
+html[data-colorblind="tritanopia"] {
+    --accent-primary: #e10600;
+    --accent-primary-border: #ff4d47;
+    --accent-secondary: #ff85c0;
+    --accent-success: #00a896;
+    --accent-danger: #d90429;
+    --track-border: #e10600;
+    --curb-color: #ff85c0;
+}
+
+/* 3. ACROMATOPSIA (Monocromático de Alto Contraste) */
+html[data-colorblind="achromatopsia"] {
+    --accent-primary: #e4e4e7;
+    --accent-primary-border: #ffffff;
+    --accent-secondary: #ffffff;
+    --accent-success: #d4d4d8;
+    --accent-danger: #71717a;
+    --track-border: #ffffff;
+    --curb-color: #a1a1aa;
+}
+
+/* ==========================================
+   APLICAÇÃO GLOBAL NAS TELAS DO JOGO
+========================================== */
+
+/* Botões principais e ações (incluindo JOGAR na Home) */
+.btn-primary,
+.btn-play,
+#playButton,
+.btn-buy-upgrade,
+.btn-upload-avatar {
+    background: var(--accent-primary) !important;
+    background-color: var(--accent-primary) !important;
+    border-color: var(--accent-primary-border) !important;
+}
+
+html[data-colorblind="achromatopsia"] .btn-primary,
+html[data-colorblind="achromatopsia"] .btn-play,
+html[data-colorblind="achromatopsia"] #playButton,
+html[data-colorblind="achromatopsia"] .btn-buy-upgrade,
+html[data-colorblind="achromatopsia"] .btn-upload-avatar {
+    color: #141416 !important;
+}
+
+/* Destaques secundários (Moedas, Abas ativas, Navegação, Níveis) */
+.coins-badge,
+.coin-mini,
+.nav-item.active,
+.nav-item:hover,
+.car-class-tag,
+.pilot-rank-title,
+.ach-status,
+.stat-value.gold {
+    color: var(--accent-secondary) !important;
+}
+
+.coin-icon,
+.coin-mini {
+    background-color: var(--accent-secondary) !important;
+    color: #141416 !important;
+}
+
+.difficulty-tab.active,
+.stage-node.active .node-circle {
+    background-color: var(--accent-secondary) !important;
+    border-color: var(--accent-secondary) !important;
+    color: #141416 !important;
+}
+
+.upgrade-card.selected,
+.avatar-circle {
+    border-color: var(--accent-secondary) !important;
+}
+
+/* Feedback de Acerto / Sucesso / Barras */
+.time-fill,
+.pip.filled,
+.xp-bar-fill,
+.btn-save-name,
+.stat-value.green,
+input:checked + .slider {
+    background-color: var(--accent-success) !important;
+}
+
+.stat-value.green {
+    background-color: transparent !important;
+    color: var(--accent-success) !important;
+}
+
+.option-btn.correct {
+    background-color: rgba(51, 187, 238, 0.2) !important;
+    border-color: var(--accent-success) !important;
+    color: #ffffff !important;
+}
+
+/* Feedback de Erro */
+.option-btn.wrong {
+    background-color: rgba(204, 51, 17, 0.25) !important;
+    border-color: var(--accent-danger) !important;
+    border-style: dashed !important;
+}
+
+/* Zebras da pista na Home */
+html[data-colorblind] .road-curb {
+    background-image: repeating-linear-gradient(
+        to bottom,
+        var(--curb-color) 0px,
+        var(--curb-color) 28px,
+        #161618 28px,
+        #161618 56px
+    ) !important;
+}
+
+/* Pista SVG na tela de Fases */
+html[data-colorblind] .track-border-svg {
+    stroke: var(--track-border) !important;
+}
+
+/* Filtro de daltonismo nos SVGs do carro quando o usuário não escolheu cor personalizada */
+html[data-colorblind="deuteranopia"] #homeCarBody,
+html[data-colorblind="protanopia"] #homeCarBody {
+    fill: #0077bb;
+}
+
+html[data-colorblind="achromatopsia"] svg {
+    filter: grayscale(100%) contrast(1.15);
+}

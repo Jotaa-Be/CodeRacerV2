@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1c1c1e">
+    <title>Code Racer | Garagem & Upgrades</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/acessibilidade.css">
+    <link rel="stylesheet" href="css/garagem.css">
+</head>
+
+<body class="garage-body">
+
+    <main class="garage-container">
+
+        <!-- CABEÇALHO -->
+        <header class="garage-header">
+            <h1>GARAGEM & UPGRADES</h1>
+
+            <div class="coins-badge">
+                <span class="coin-icon">$</span>
+                <strong id="garageCoins">480</strong>
+            </div>
+        </header>
+
+        <!-- VITRINE DO CARRO -->
+        <section class="car-showcase">
+            <div class="showcase-left">
+                <span class="car-class-tag">CLASSE S • PROTOTYPE</span>
+                <h2 class="car-model-title">CODE GT</h2>
+
+                <div class="car-specs">
+                    <div class="spec-item">
+                        <div class="spec-label">
+                            <span>TEMPO DE RESPOSTA</span>
+                            <strong id="specTimeValue">20s</strong>
+                        </div>
+                        <div class="spec-bar">
+                            <div class="spec-fill time-fill" id="specTimeBar" style="width: 35%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="spec-item">
+                        <div class="spec-label">
+                            <span>BÔNUS TURBO</span>
+                            <strong id="specTurboValue">+0 pts</strong>
+                        </div>
+                        <div class="spec-bar">
+                            <div class="spec-fill turbo-fill" id="specTurboBar" style="width: 15%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="showcase-right">
+                <div class="garage-pedestal">
+                    <svg id="garageCarSvg" width="68" height="124" viewBox="0 0 60 110" fill="none">
+                        <!-- Rodas -->
+                        <rect x="4" y="18" width="8" height="20" rx="3" fill="#0d0d0f"/>
+                        <rect x="48" y="18" width="8" height="20" rx="3" fill="#0d0d0f"/>
+                        <rect x="4" y="72" width="8" height="22" rx="3" fill="#0d0d0f"/>
+                        <rect x="48" y="72" width="8" height="22" rx="3" fill="#0d0d0f"/>
+                        <!-- Carroceria (cor dinâmica) -->
+                        <path id="garageCarBody" d="M14 14C14 7 20 4 30 4C40 4 46 7 46 14L49 88C49 95 44 100 30 100C16 100 11 95 11 88L14 14Z" fill="#e10600"/>
+                        <!-- Faixa central esportiva -->
+                        <rect x="27" y="6" width="6" height="92" fill="#ffffff" opacity="0.22"/>
+                        <!-- Para-brisa -->
+                        <path d="M17 34C17 29 22 27 30 27C38 27 43 29 43 34L41 48H19L17 34Z" fill="#18181b"/>
+                        <!-- Vidro traseiro -->
+                        <path d="M19 68H41L42 80C42 83 37 85 30 85C23 85 18 83 18 80L19 68Z" fill="#18181b"/>
+                        <!-- Aerofólio -->
+                        <rect id="garageCarSpoiler" x="10" y="96" width="40" height="7" rx="2" fill="#990400"/>
+                        <!-- Faróis -->
+                        <rect x="16" y="6" width="7" height="4" rx="1" fill="#fff59d"/>
+                        <rect x="37" y="6" width="7" height="4" rx="1" fill="#fff59d"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE UPGRADES -->
+        <section class="upgrades-section">
+            <h3 class="section-subtitle">MELHORE SEU CARRO</h3>
+
+            <!-- Card Freios (+Tempo) -->
+            <div class="upgrade-card selected" id="cardBrakes" data-upgrade="brakes">
+                <div class="upgrade-icon brakes">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <circle cx="12" cy="12" r="9"/>
+                        <circle cx="12" cy="12" r="3"/>
+                        <line x1="12" y1="3" x2="12" y2="6"/>
+                    </svg>
+                </div>
+
+                <div class="upgrade-details">
+                    <div class="upgrade-title-row">
+                        <strong>Freios • <span id="brakeLevelLabel">Nível 1</span></strong>
+                    </div>
+                    <p id="brakeDescLabel">+2s de tempo para responder cada questão</p>
+                    <div class="level-pips" id="brakePips">
+                        <span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span>
+                    </div>
+                </div>
+
+                <div class="upgrade-cost" id="brakeCostBox">
+                    <span class="coin-mini">$</span>
+                    <strong id="brakeCost">150</strong>
+                </div>
+            </div>
+
+            <!-- Card Turbo (+Pontuação) -->
+            <div class="upgrade-card" id="cardTurbo" data-upgrade="turbo">
+                <div class="upgrade-icon turbo">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                </div>
+
+                <div class="upgrade-details">
+                    <div class="upgrade-title-row">
+                        <strong>Turbo • <span id="turboLevelLabel">Nível 1</span></strong>
+                    </div>
+                    <p id="turboDescLabel">+15 pontos extras a cada acerto na pista</p>
+                    <div class="level-pips" id="turboPips">
+                        <span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span>
+                    </div>
+                </div>
+
+                <div class="upgrade-cost" id="turboCostBox">
+                    <span class="coin-mini">$</span>
+                    <strong id="turboCost">180</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- SELETOR DE COR DO VEÍCULO -->
+        <section class="color-section">
+            <h3 class="section-subtitle">COR DO VEÍCULO</h3>
+
+            <div class="color-swatches" id="colorSwatches">
+                <button type="button" class="swatch active" data-color="#e10600" data-spoiler="#990400" style="background: #e10600;" aria-label="Vermelho"></button>
+                <button type="button" class="swatch" data-color="#ffcc00" data-spoiler="#b38f00" style="background: #ffcc00;" aria-label="Amarelo"></button>
+                <button type="button" class="swatch" data-color="#1d8cf8" data-spoiler="#0d5aa7" style="background: #1d8cf8;" aria-label="Azul"></button>
+                <button type="button" class="swatch" data-color="#36d68a" data-spoiler="#1f8a55" style="background: #36d68a;" aria-label="Verde"></button>
+                <button type="button" class="swatch" data-color="#a855f7" data-spoiler="#6b21a8" style="background: #a855f7;" aria-label="Roxo"></button>
+            </div>
+        </section>
+
+        <!-- BOTÃO DE COMPRA DO UPGRADE SELECIONADO -->
+        <section class="garage-action">
+            <p class="garage-feedback" id="garageFeedback" aria-live="polite"></p>
+            <button type="button" class="btn-buy-upgrade" id="buyUpgradeBtn">
+                MELHORAR FREIOS - 150
+            </button>
+        </section>
+
+        <!-- NAVEGAÇÃO INFERIOR -->
+        <nav class="bottom-navigation">
+
+            <a href="home.html" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+                <span>Início</span>
+            </a>
+
+            <a href="fases.html" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+                    <line x1="4" y1="22" x2="4" y2="15"/>
+                </svg>
+                <span>Fases</span>
+            </a>
+
+            <a href="garagem.html" class="nav-item active">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+                    <circle cx="7" cy="17" r="2"/>
+                    <circle cx="17" cy="17" r="2"/>
+                </svg>
+                <span>Garagem</span>
+            </a>
+
+            <a href="perfil.html" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span>Perfil</span>
+            </a>
+
+        </nav>
+
+    </main>
+
+    <script src="js/audio.js"></script>
+    <script src="js/garagem.js"></script>
+    <script src="js/acessibilidade.js"></script>
+
+</body>
+</html>

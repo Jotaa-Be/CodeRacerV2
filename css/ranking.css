@@ -1,0 +1,420 @@
+/* ==========================
+   TELA DE RANKING DE PILOTOS
+========================== */
+
+.ranking-body {
+    background: #141416;
+    min-height: 100vh;
+}
+
+.ranking-container {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: #1c1c1e;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 135px;
+    position: relative;
+}
+
+/* CABEÇALHO */
+
+.ranking-header {
+    padding: 18px 20px 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.ranking-header h1 {
+    font-size: 19px;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: 0.5px;
+}
+
+.btn-back {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: #252529;
+    border: 1px solid #36363c;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.btn-back:hover {
+    border-color: var(--accent-secondary, #ffcc00);
+    color: var(--accent-secondary, #ffcc00);
+}
+
+.season-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: #252529;
+    border: 1px solid #36363c;
+    color: var(--accent-secondary, #ffcc00);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+/* ABAS DE FILTRO */
+
+.ranking-tabs {
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+
+.rank-tab {
+    height: 34px;
+    border-radius: 6px;
+    background: #232328;
+    border: 1px solid #33333a;
+    color: #9e9ea4;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.rank-tab:hover {
+    color: #ffffff;
+    border-color: #4f4f59;
+}
+
+.rank-tab.active {
+    background: var(--accent-secondary, #ffcc00);
+    border-color: var(--accent-secondary, #ffcc00);
+    color: #141416;
+}
+
+/* PÓDIO TOP 3 */
+
+.podium-section {
+    margin: 4px 20px 0;
+    padding: 18px 10px 0;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #25252a 0%, #18181b 100%);
+    border: 1px solid #313138;
+    display: grid;
+    grid-template-columns: 1fr 1.12fr 1fr;
+    align-items: end;
+    gap: 8px;
+}
+
+.podium-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.podium-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #2c2c34;
+    border: 2px solid #55555f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 800;
+    font-style: italic;
+    color: #ffffff;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 6px;
+}
+
+.podium-slot.first .podium-avatar {
+    width: 58px;
+    height: 58px;
+    border-width: 3px;
+    border-color: var(--accent-secondary, #ffcc00);
+    box-shadow: 0 0 14px rgba(255, 204, 0, 0.25);
+}
+
+.podium-slot.second .podium-avatar {
+    border-color: #cbd5e1;
+}
+
+.podium-slot.third .podium-avatar {
+    border-color: #d97706;
+}
+
+.podium-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.podium-crown {
+    font-size: 16px;
+    line-height: 1;
+    margin-bottom: 2px;
+}
+
+.podium-name {
+    font-size: 11px;
+    font-weight: 800;
+    font-style: italic;
+    max-width: 92px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.podium-pts {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent-secondary, #ffcc00);
+    margin-bottom: 8px;
+}
+
+.podium-pedestal {
+    width: 100%;
+    border-radius: 6px 6px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 900;
+    font-style: italic;
+}
+
+.podium-slot.first .podium-pedestal {
+    height: 68px;
+    background: linear-gradient(180deg, rgba(255, 204, 0, 0.28) 0%, rgba(255, 204, 0, 0.08) 100%);
+    border-top: 2px solid var(--accent-secondary, #ffcc00);
+    color: var(--accent-secondary, #ffcc00);
+}
+
+.podium-slot.second .podium-pedestal {
+    height: 50px;
+    background: linear-gradient(180deg, rgba(203, 213, 225, 0.2) 0%, rgba(203, 213, 225, 0.05) 100%);
+    border-top: 2px solid #cbd5e1;
+    color: #cbd5e1;
+}
+
+.podium-slot.third .podium-pedestal {
+    height: 38px;
+    background: linear-gradient(180deg, rgba(217, 119, 6, 0.22) 0%, rgba(217, 119, 6, 0.05) 100%);
+    border-top: 2px solid #d97706;
+    color: #f59e0b;
+}
+
+/* LISTA DE CLASSIFICAÇÃO */
+
+.leaderboard-section {
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.leaderboard-header-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: #85858b;
+    padding: 0 6px;
+}
+
+.leaderboard-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rank-row {
+    background: #232328;
+    border: 1px solid #313138;
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.rank-row.is-user {
+    background: #282722;
+    border: 1.5px solid var(--accent-secondary, #ffcc00);
+}
+
+.rank-pos {
+    width: 24px;
+    font-size: 13px;
+    font-weight: 800;
+    font-style: italic;
+    color: #9e9ea4;
+    text-align: center;
+}
+
+.rank-row.is-user .rank-pos {
+    color: var(--accent-secondary, #ffcc00);
+}
+
+.rank-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #18181b;
+    border: 1px solid #3f3f46;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: #ffffff;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.rank-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.rank-pilot-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.rank-pilot-name {
+    font-size: 13px;
+    font-weight: 800;
+    font-style: italic;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rank-pilot-meta {
+    font-size: 10px;
+    color: #9e9ea4;
+}
+
+.rank-score {
+    font-size: 14px;
+    font-weight: 800;
+    font-style: italic;
+    color: #ffffff;
+}
+
+.rank-row.is-user .rank-score {
+    color: var(--accent-secondary, #ffcc00);
+}
+
+/* CARTÃO FIXO DA POSIÇÃO DO JOGADOR */
+
+.player-sticky-rank {
+    position: fixed;
+    bottom: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    background: #18181b;
+    border-top: 1px solid var(--accent-secondary, #ffcc00);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 9;
+}
+
+.sticky-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sticky-badge {
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: var(--accent-primary, #e10600);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    font-style: italic;
+}
+
+.sticky-info strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    font-style: italic;
+}
+
+.sticky-info span {
+    font-size: 10px;
+    color: #9e9ea4;
+}
+
+.sticky-points {
+    font-size: 15px;
+    font-weight: 900;
+    font-style: italic;
+    color: var(--accent-secondary, #ffcc00);
+}
+
+/* MENU INFERIOR */
+
+.bottom-navigation {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    height: 65px;
+    background: #161618;
+    border-top: 1px solid #2c2c30;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 10;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: #85858b;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    min-width: 58px;
+    transition: 0.2s;
+}
+
+.nav-item.active,
+.nav-item:hover {
+    color: var(--accent-secondary, #ffcc00);
+}
+
+@media (min-width: 600px) {
+    .ranking-container {
+        border-left: 1px solid #2e2e32;
+        border-right: 1px solid #2e2e32;
+    }
+}

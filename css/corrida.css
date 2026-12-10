@@ -1,0 +1,605 @@
+/* ==========================
+   TELA DA CORRIDA & QUIZ
+========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&display=swap');
+
+.race-body {
+    background: #141416;
+    min-height: 100vh;
+}
+
+.race-container {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: #1c1c1e;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+/* CABEÇALHO */
+
+.race-header {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #18181a;
+    border-bottom: 1px solid #2b2b30;
+}
+
+.btn-back {
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid #333338;
+    background: #232327;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.btn-back:hover {
+    border-color: #ffcc00;
+    color: #ffcc00;
+}
+
+.stage-header-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.stage-heading {
+    font-size: 14px;
+    font-weight: 800;
+    font-style: italic;
+}
+
+.lives-container {
+    display: flex;
+    gap: 5px;
+}
+
+.heart {
+    font-size: 14px;
+    color: #3d3d42;
+    transition: 0.25s;
+}
+
+.heart.active {
+    color: #e10600;
+    text-shadow: 0 0 8px rgba(225, 6, 0, 0.6);
+}
+
+.race-stats-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.score-pill,
+.coins-pill {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 14px;
+    background: #242429;
+    border: 1px solid #35353b;
+    font-size: 12px;
+}
+
+.score-pill span {
+    font-size: 10px;
+    color: #9e9ea4;
+    font-weight: 700;
+}
+
+.coins-pill {
+    color: #ffcc00;
+}
+
+.coin-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ffcc00;
+    color: #18181a;
+    font-size: 10px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* PROGRESSO E CRONÔMETRO */
+
+.race-progress-bar {
+    padding: 8px 18px 10px;
+    background: #1c1c1e;
+}
+
+.progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    color: #b0b0b6;
+    margin-bottom: 5px;
+}
+
+.timer-text {
+    color: #ffcc00;
+}
+
+.timer-track {
+    width: 100%;
+    height: 6px;
+    background: #2b2b30;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.timer-fill {
+    width: 100%;
+    height: 100%;
+    background: #ffcc00;
+    transition: width 0.2s linear, background-color 0.2s;
+}
+
+/* PISTA DE 3 FAIXAS */
+
+.race-track-section {
+    height: 195px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid #2b2b30;
+    border-bottom: 1px solid #2b2b30;
+}
+
+.race-track {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    background: #151619;
+}
+
+.track-curb {
+    width: 10%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        to bottom,
+        #e5c600 0px,
+        #e5c600 18px,
+        #18181b 18px,
+        #18181b 36px
+    );
+    animation: trackMove 0.6s linear infinite;
+}
+
+.asphalt {
+    width: 80%;
+    height: 100%;
+    background: #1b1c20;
+    position: relative;
+    border-left: 2px solid #303136;
+    border-right: 2px solid #303136;
+}
+
+.lane-line {
+    position: absolute;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 18px,
+        #4e5058 18px,
+        #4e5058 36px
+    );
+    animation: trackMove 0.6s linear infinite;
+}
+
+.lane-line.l1 {
+    left: 33.33%;
+}
+
+.lane-line.l2 {
+    left: 66.66%;
+}
+
+@keyframes trackMove {
+    from { background-position-y: 0px; }
+    to { background-position-y: 36px; }
+}
+
+/* CARROS NA PISTA */
+
+.car {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    transition: top 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.75));
+}
+
+.opponent-left {
+    left: 16.6%;
+    top: 34%;
+}
+
+.player-car {
+    left: 50%;
+    top: 64%;
+    z-index: 3;
+}
+
+.opponent-right {
+    left: 83.3%;
+    top: 38%;
+}
+
+/* BANNER DE FEEDBACK (ACERTOU / ERROU) */
+
+.feedback-banner {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 88%;
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-align: center;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+    animation: popBanner 0.25s ease-out;
+}
+
+.feedback-banner.success {
+    background: #1f8a55;
+    border: 1px solid #36d68a;
+    color: #ffffff;
+}
+
+.feedback-banner.error {
+    background: #9e1410;
+    border: 1px solid #ff453a;
+    color: #ffffff;
+}
+
+.feedback-banner strong {
+    font-size: 15px;
+    font-weight: 800;
+    font-style: italic;
+}
+
+.feedback-banner span {
+    font-size: 11px;
+    opacity: 0.92;
+}
+
+@keyframes popBanner {
+    from { transform: translate(-50%, -10px) scale(0.95); opacity: 0; }
+    to { transform: translate(-50%, 0) scale(1); opacity: 1; }
+}
+
+/* ÁREA DO QUIZ */
+
+.quiz-panel {
+    flex: 1;
+    padding: 14px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.question-header h2 {
+    font-size: 16px;
+    font-weight: 800;
+    font-style: italic;
+}
+
+.difficulty-badge {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(54, 214, 138, 0.15);
+    color: #36d68a;
+    border: 1px solid rgba(54, 214, 138, 0.4);
+}
+
+.code-snippet {
+    background: #141416;
+    border: 1px solid #2f2f35;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: 'Fira Code', monospace;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #e4e4e7;
+    overflow-x: auto;
+    white-space: pre-wrap;
+}
+
+/* OPÇÕES A, B, C, D */
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+}
+
+.option-btn {
+    background: #252529;
+    border: 1px solid #38383f;
+    border-radius: 7px;
+    padding: 10px 10px;
+    color: #ffffff;
+    font-family: 'Fira Code', monospace;
+    font-size: 12px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: 0.18s;
+}
+
+.option-btn:hover:not(:disabled) {
+    border-color: #ffcc00;
+    background: #2d2d33;
+}
+
+.option-letter {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    background: #18181b;
+    color: #ffcc00;
+    font-family: 'Roboto Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.option-btn.correct {
+    background: rgba(54, 214, 138, 0.2);
+    border-color: #36d68a;
+}
+
+.option-btn.correct .option-letter {
+    background: #36d68a;
+    color: #141416;
+}
+
+.option-btn.wrong {
+    background: rgba(225, 6, 0, 0.22);
+    border-color: #ff3939;
+}
+
+.option-btn.wrong .option-letter {
+    background: #e10600;
+    color: #ffffff;
+}
+
+.option-btn.eliminated {
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+/* RODAPÉ DO QUIZ (DICA) */
+
+.quiz-footer {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.btn-hint {
+    background: #242428;
+    border: 1px solid #3a3a40;
+    color: #ffcc00;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-hint:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.hint-text {
+    font-size: 11px;
+    color: #a1a1aa;
+    text-align: right;
+}
+
+/* MODAIS DE VITÓRIA E FIM DE JOGO */
+
+.hidden {
+    display: none !important;
+}
+
+.result-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(14, 14, 16, 0.92);
+    backdrop-filter: blur(4px);
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+}
+
+.result-card {
+    width: 100%;
+    background: #1e1e22;
+    border: 1px solid #34343b;
+    border-radius: 12px;
+    padding: 24px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.result-tag {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: rgba(54, 214, 138, 0.16);
+    color: #36d68a;
+}
+
+.result-tag.danger {
+    background: rgba(225, 6, 0, 0.2);
+    color: #ff453a;
+}
+
+.checkered-flag {
+    font-size: 38px;
+}
+
+.result-card h2 {
+    font-size: 26px;
+    font-weight: 800;
+    font-style: italic;
+}
+
+.gameover-desc {
+    font-size: 13px;
+    color: #a1a1aa;
+    line-height: 1.4;
+}
+
+.stars-row {
+    display: flex;
+    gap: 8px;
+    font-size: 32px;
+    color: #3a3a40;
+}
+
+.stars-row span.lit {
+    color: #ffcc00;
+    text-shadow: 0 0 12px rgba(255, 204, 0, 0.6);
+}
+
+.result-summary {
+    width: 100%;
+    background: #161618;
+    border: 1px solid #2d2d33;
+    border-radius: 8px;
+    padding: 14px;
+    margin: 4px 0;
+}
+
+.summary-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #27272c;
+}
+
+.summary-main span {
+    font-size: 12px;
+    color: #9e9ea4;
+    font-weight: 700;
+}
+
+.summary-main strong {
+    font-size: 24px;
+    font-weight: 800;
+    color: #ffcc00;
+}
+
+.summary-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding-top: 10px;
+}
+
+.summary-metrics div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.summary-metrics small {
+    font-size: 10px;
+    color: #85858b;
+}
+
+.summary-metrics strong {
+    font-size: 14px;
+}
+
+.coin-reward {
+    color: #ffcc00;
+}
+
+.btn-primary-race,
+.btn-secondary-race {
+    width: 100%;
+    height: 44px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    font-style: italic;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-primary-race {
+    background: #e10600;
+    border: 1px solid #ff3b36;
+    color: #ffffff;
+}
+
+.btn-primary-race:hover {
+    background: #ff1a12;
+}
+
+.btn-secondary-race {
+    background: #25252a;
+    border: 1px solid #3e3e46;
+    color: #ffffff;
+}
+
+.btn-secondary-race:hover {
+    border-color: #ffcc00;
+}

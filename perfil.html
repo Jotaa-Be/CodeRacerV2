@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1c1c1e">
+    <title>Code Racer | Perfil do Piloto</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/acessibilidade.css">
+    <link rel="stylesheet" href="css/perfil.css">
+</head>
+
+<body class="profile-body">
+
+    <main class="profile-container">
+
+        <!-- CABEÇALHO -->
+        <header class="profile-header">
+            <h1>PERFIL DO PILOTO</h1>
+            <button type="button" class="btn-logout" id="logoutBtn" title="Sair da conta">
+                Sair
+            </button>
+        </header>
+
+        <!-- CARTÃO DO PILOTO + UPLOAD DE FOTO -->
+        <section class="pilot-card">
+            <div class="avatar-wrapper">
+                <div class="avatar-circle" id="avatarPreview">
+                    <span id="avatarInitials">CR</span>
+                    <img id="avatarImage" src="" alt="Foto de perfil" class="hidden">
+                </div>
+                <label for="avatarUpload" class="btn-upload-avatar" title="Escolher foto do computador">
+                    📷
+                </label>
+                <input type="file" id="avatarUpload" accept="image/*" class="hidden">
+            </div>
+
+            <div class="pilot-info">
+                <div class="name-edit-row">
+                    <input type="text" id="pilotNameInput" maxlength="18" value="PILOTO" aria-label="Nome do piloto">
+                    <button type="button" class="btn-save-name" id="saveNameBtn" title="Salvar nome">✓</button>
+                </div>
+                <span class="pilot-rank-title" id="pilotRankTitle">NOVATO DA PISTA • NÍVEL 1</span>
+
+                <div class="xp-bar-container">
+                    <div class="xp-bar-fill" id="xpBarFill" style="width: 20%;"></div>
+                </div>
+                <small class="xp-label" id="xpLabel">200 / 1000 XP para o próximo nível</small>
+            </div>
+        </section>
+
+        <!-- ESTATÍSTICAS DE TELEMETRIA -->
+        <section class="stats-grid">
+            <div class="stat-box">
+                <span class="stat-value" id="statStagesCompleted">0/15</span>
+                <span class="stat-label">FASES CONCLUÍDAS</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-value gold" id="statCoins">480</span>
+                <span class="stat-label">MOEDAS ACUMULADAS</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-value green" id="statUpgrades">0/10</span>
+                <span class="stat-label">UPGRADES INSTALADOS</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-value" id="statCircuit">FÁCIL</span>
+                <span class="stat-label">CIRCUITO ATUAL</span>
+            </div>
+        </section>
+
+        <!-- CONQUISTAS DESBLOQUEÁVEIS -->
+        <section class="achievements-section">
+            <h2 class="section-title">CONQUISTAS</h2>
+            <div class="achievements-list" id="achievementsList">
+                <!-- Preenchido via JS conforme o progresso real -->
+            </div>
+        </section>
+
+        <!-- CONFIGURAÇÕES DE ÁUDIO E CONTA -->
+        <section class="settings-section">
+            <h2 class="section-title">ÁUDIO & PREFERÊNCIAS</h2>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <strong>Efeitos Sonoros (SFX)</strong>
+                    <span>Acertos, erros, botões e motor</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="sfxToggle" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <strong>Música de Fundo</strong>
+                    <span>Trilha sonora nos menus e corridas</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="bgmToggle" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="setting-row colorblind-row">
+             <div class="setting-info">
+                 <strong>Modo Daltonismo</strong>
+                 <span>Adapta contrastes e cores da pista</span>
+             </div>
+             <select id="colorblindSelect" class="accessibility-select" aria-label="Selecionar modo de daltonismo">
+                 <option value="normal">Padrão</option>
+                 <option value="deuteranopia">Deuteranopia (Verde/Vermelho)</option>
+                 <option value="protanopia">Protanopia (Vermelho/Verde)</option>
+                 <option value="tritanopia">Tritanopia (Azul/Amarelo)</option>
+                 <option value="achromatopsia">Acromatopsia (Monocromático)</option>
+             </select>
+         </div>
+            <button type="button" class="btn-reset-progress" id="resetProgressBtn">
+                REINICIAR PROGRESSO DO JOGO
+            </button>
+        </section>
+
+        <!-- NAVEGAÇÃO INFERIOR -->
+        <nav class="bottom-navigation">
+            <a href="home.html" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+                <span>Início</span>
+            </a>
+
+            <a href="fases.html" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+                    <line x1="4" y1="22" x2="4" y2="15"/>
+                </svg>
+                <span>Fases</span>
+            </a>
+
+            <a href="garagem.html" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+                    <circle cx="7" cy="17" r="2"/>
+                    <circle cx="17" cy="17" r="2"/>
+                </svg>
+                <span>Garagem</span>
+            </a>
+
+            <a href="perfil.html" class="nav-item active">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span>Perfil</span>
+            </a>
+        </nav>
+
+    </main>
+
+    <script src="js/audio.js"></script>
+    <script src="js/acessibilidade.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/perfil.js"></script>
+
+</body>
+</html>

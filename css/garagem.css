@@ -1,0 +1,403 @@
+/* ==========================
+   TELA GARAGEM & UPGRADES
+========================== */
+
+.garage-body {
+    background: #141416;
+    min-height: 100vh;
+}
+
+.garage-container {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: #1c1c1e;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding-bottom: 76px;
+}
+
+/* CABEÇALHO */
+
+.garage-header {
+    padding: 20px 20px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.garage-header h1 {
+    font-size: 20px;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: 0.5px;
+}
+
+.coins-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #252529;
+    border: 1px solid #36363c;
+    color: #ffcc00;
+    font-size: 14px;
+}
+
+.coin-icon {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ffcc00;
+    color: #161618;
+    font-size: 11px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* VITRINE DO VEÍCULO */
+
+.car-showcase {
+    margin: 0 20px 18px;
+    padding: 16px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #25252a 0%, #18181b 100%);
+    border: 1px solid #33333a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.showcase-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.car-class-tag {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: #ffcc00;
+}
+
+.car-model-title {
+    font-size: 24px;
+    font-weight: 800;
+    font-style: italic;
+    line-height: 1;
+}
+
+.car-specs {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.spec-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.spec-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 700;
+    color: #a1a1aa;
+}
+
+.spec-label strong {
+    color: #ffffff;
+}
+
+.spec-bar {
+    width: 100%;
+    height: 5px;
+    background: #141416;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.spec-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.35s ease;
+}
+
+.time-fill {
+    background: #36d68a;
+}
+
+.turbo-fill {
+    background: #ffcc00;
+}
+
+.showcase-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.garage-pedestal {
+    width: 108px;
+    height: 138px;
+    border-radius: 8px;
+    background: radial-gradient(circle at center, #2d2d34 0%, #151518 78%);
+    border: 1px solid #323238;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#garageCarSvg {
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.85));
+    animation: idleCar 2s ease-in-out infinite;
+}
+
+@keyframes idleCar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+/* UPGRADES */
+
+.upgrades-section {
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.section-subtitle {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: #9e9ea4;
+    margin-bottom: 2px;
+}
+
+.upgrade-card {
+    background: #232328;
+    border: 1.5px solid #33333a;
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.upgrade-card:hover {
+    border-color: #55555f;
+}
+
+.upgrade-card.selected {
+    border-color: #ffcc00;
+    background: #282722;
+}
+
+.upgrade-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.upgrade-icon.brakes {
+    background: rgba(54, 214, 138, 0.15);
+    color: #36d68a;
+}
+
+.upgrade-icon.turbo {
+    background: rgba(255, 204, 0, 0.15);
+    color: #ffcc00;
+}
+
+.upgrade-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.upgrade-title-row strong {
+    font-size: 14px;
+    font-weight: 800;
+    font-style: italic;
+}
+
+.upgrade-details p {
+    font-size: 11px;
+    color: #a1a1aa;
+}
+
+.level-pips {
+    display: flex;
+    gap: 4px;
+    margin-top: 4px;
+}
+
+.pip {
+    width: 18px;
+    height: 4px;
+    border-radius: 2px;
+    background: #36363e;
+}
+
+.pip.filled {
+    background: #36d68a;
+}
+
+.upgrade-cost {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #ffcc00;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.coin-mini {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ffcc00;
+    color: #161618;
+    font-size: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* COR DO VEÍCULO */
+
+.color-section {
+    padding: 18px 20px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.color-swatches {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.swatch {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.swatch:hover {
+    transform: scale(1.1);
+}
+
+.swatch.active {
+    border-color: #ffffff;
+    box-shadow: 0 0 0 3px #1c1c1e, 0 0 0 5px #ffcc00;
+    transform: scale(1.08);
+}
+
+/* BOTÃO DE COMPRA */
+
+.garage-action {
+    margin-top: auto;
+    padding: 12px 20px 14px;
+}
+
+.garage-feedback {
+    min-height: 18px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.btn-buy-upgrade {
+    width: 100%;
+    height: 46px;
+    border-radius: 6px;
+    background: #e10600;
+    border: 1px solid #ff3b36;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-buy-upgrade:hover:not(:disabled) {
+    background: #ff1a12;
+}
+
+.btn-buy-upgrade:disabled {
+    background: #2c2c32;
+    border-color: #3f3f46;
+    color: #85858b;
+    cursor: not-allowed;
+}
+
+/* MENU INFERIOR */
+
+.bottom-navigation {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    height: 65px;
+    background: #161618;
+    border-top: 1px solid #2c2c30;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 10;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: #85858b;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    min-width: 58px;
+    transition: 0.2s;
+}
+
+.nav-item.active,
+.nav-item:hover {
+    color: #ffcc00;
+}
+
+@media (min-width: 600px) {
+    .garage-container {
+        border-left: 1px solid #2e2e32;
+        border-right: 1px solid #2e2e32;
+    }
+}

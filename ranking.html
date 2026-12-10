@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1c1c1e">
+    <title>Code Racer | Ranking de Pilotos</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/acessibilidade.css">
+    <link rel="stylesheet" href="css/ranking.css">
+</head>
+
+<body class="ranking-body">
+
+    <main class="ranking-container">
+
+        <!-- CABEÇALHO -->
+        <header class="ranking-header">
+            <a href="home.html" class="btn-back" aria-label="Voltar para o início">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <polyline points="15 18 9 12 15 6"/>
+                </svg>
+            </a>
+            <h1>RANKING DE PILOTOS</h1>
+            <div class="season-badge">TEMP. 1</div>
+        </header>
+
+        <!-- ABAS DE FILTRO POR CIRCUITO -->
+        <div class="ranking-tabs" role="tablist">
+            <button type="button" class="rank-tab active" data-filter="geral">GERAL</button>
+            <button type="button" class="rank-tab" data-filter="facil">FÁCIL</button>
+            <button type="button" class="rank-tab" data-filter="medio">MÉDIO</button>
+            <button type="button" class="rank-tab" data-filter="dificil">DIFÍCIL</button>
+        </div>
+
+        <!-- PÓDIO TOP 3 -->
+        <section class="podium-section" id="podiumSection" aria-label="Pódio dos 3 melhores pilotos">
+            <!-- Preenchido via JS -->
+        </section>
+
+        <!-- LISTA DA CLASSIFICAÇÃO (4º em diante) -->
+        <section class="leaderboard-section">
+            <div class="leaderboard-header-row">
+                <span>POS / PILOTO</span>
+                <span>PONTOS</span>
+            </div>
+            <div class="leaderboard-list" id="leaderboardList">
+                <!-- Preenchido via JS -->
+            </div>
+        </section>
+
+        <!-- CARTÃO FIXO COM A SUA POSIÇÃO ATUAL -->
+        <div class="player-sticky-rank" id="playerStickyRank">
+            <!-- Preenchido via JS -->
+        </div>
+
+        <!-- NAVEGAÇÃO INFERIOR -->
+        <nav class="bottom-navigation">
+            <a href="home.html" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+                <span>Início</span>
+            </a>
+
+            <a href="fases.html" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+                    <line x1="4" y1="22" x2="4" y2="15"/>
+                </svg>
+                <span>Fases</span>
+            </a>
+
+            <a href="garagem.html" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+                    <circle cx="7" cy="17" r="2"/>
+                    <circle cx="17" cy="17" r="2"/>
+                </svg>
+                <span>Garagem</span>
+            </a>
+
+            <a href="perfil.html" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span>Perfil</span>
+            </a>
+        </nav>
+
+    </main>
+    
+    <script src="js/audio.js"></script>
+    <script src="js/acessibilidade.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/ranking.js"></script>
+
+</body>
+</html>

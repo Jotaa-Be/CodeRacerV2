@@ -1,0 +1,284 @@
+/* ==========================
+   MENU PRINCIPAL (Fiel ao Figma)
+========================== */
+
+.home-body {
+    background: #141416;
+    min-height: 100vh;
+}
+
+.home-container {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: #1c1c1e;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    padding-bottom: 65px;
+}
+
+/* CABEÇALHO */
+
+.home-header {
+    height: 88px;
+    padding: 12px 20px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    background: #1c1c1e;
+    border-bottom: 1px solid #28282c;
+}
+
+.player-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    justify-self: start;
+}
+
+.player-name {
+    font-size: 14px;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+}
+
+.level-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.player-level {
+    font-size: 10px;
+    font-weight: 700;
+    color: #9e9ea4;
+}
+
+.xp-bar {
+    width: 64px;
+    height: 4px;
+    background: #2e2e32;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.xp-fill {
+    height: 100%;
+    background: #36d68a;
+}
+
+.home-logo {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    justify-self: center;
+}
+
+.coins {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 800;
+    color: #ffcc00;
+    justify-self: end;
+    background: #252529;
+    padding: 5px 10px;
+    border-radius: 20px;
+    border: 1px solid #35353a;
+}
+
+/* PISTA (3 Faixas com movimento) */
+
+.track-area {
+    flex: 1;
+    min-height: 340px;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    overflow: hidden;
+}
+
+.track {
+    position: relative;
+    width: 100%;
+    background: #141517;
+    display: flex;
+    justify-content: center;
+}
+
+.track-center {
+    width: 76%;
+    height: 100%;
+    background: #1b1c1f;
+    position: relative;
+    border-left: 2px solid #2e2f34;
+    border-right: 2px solid #2e2f34;
+}
+
+.lane-divider {
+    position: absolute;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 24px,
+        #4a4b52 24px,
+        #4a4b52 48px
+    );
+    animation: roadScroll 0.8s linear infinite;
+}
+
+.left-lane {
+    left: 33.33%;
+}
+
+.right-lane {
+    left: 66.66%;
+}
+
+/* ZEBRAS LATERAIS AMARELAS E PRETAS */
+
+.track-edge {
+    width: 12%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        to bottom,
+        #e5c600 0px,
+        #e5c600 24px,
+        #18181b 24px,
+        #18181b 48px
+    );
+    animation: roadScroll 0.8s linear infinite;
+}
+
+@keyframes roadScroll {
+    from {
+        background-position-y: 0px;
+    }
+    to {
+        background-position-y: 48px;
+    }
+}
+
+/* CARRO */
+
+.race-car {
+    position: absolute;
+    top: 46%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.7));
+    animation: carEngine 1.2s ease-in-out infinite;
+}
+
+@keyframes carEngine {
+    0%, 100% {
+        transform: translate(-50%, -50%);
+    }
+    50% {
+        transform: translate(-50%, calc(-50% - 4px));
+    }
+}
+
+/* BOTÕES */
+
+.home-actions {
+    padding: 16px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #1c1c1e;
+    border-top: 1px solid #28282c;
+}
+
+.btn-play,
+.btn-ranking {
+    width: 100%;
+    height: 46px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: 0.2s;
+}
+
+.btn-play {
+    color: #ffffff;
+    background: #e10600;
+    border: 1px solid #ff3b36;
+}
+
+.btn-play:hover {
+    background: #ff1a12;
+    transform: translateY(-1px);
+}
+
+.btn-ranking {
+    color: #ffffff;
+    background: #242428;
+    border: 1px solid #3c3c42;
+}
+
+.btn-ranking:hover {
+    border-color: #ffcc00;
+    color: #ffcc00;
+}
+
+/* MENU INFERIOR */
+
+.bottom-navigation {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    height: 65px;
+    background: #161618;
+    border-top: 1px solid #2c2c30;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 10;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: #85858b;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    min-width: 58px;
+    transition: 0.2s;
+}
+
+.nav-item.active,
+.nav-item:hover {
+    color: #ffcc00;
+}
+
+@media (min-width: 600px) {
+    .home-container {
+        border-left: 1px solid #2e2e32;
+        border-right: 1px solid #2e2e32;
+    }
+}
